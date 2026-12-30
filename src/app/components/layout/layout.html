@@ -1,0 +1,12 @@
+<header>
+  <a class="logo" routerLink="/overview">StayAdmin</a>
+  <nav>
+    <a routerLink="/overview" routerLinkActive="active">Áttekintés</a>
+    <a routerLink="/properties" routerLinkActive="active">Szálláshelyek</a>
+    <a routerLink="/bookings" routerLinkActive="active">Foglalások</a>
+  </nav>
+  <button mat-button class="logout" type="button" (click)="logout()">Kijelentkezés</button>
+</header>
+<main>
+  <router-outlet></router-outlet>
+</main>

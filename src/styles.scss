@@ -33,3 +33,8 @@ body {
 *::after {
   box-sizing: border-box;
 }
+
+h1 {
+  margin: 0 0 24px;
+  font: var(--mat-sys-headline-medium);
+}
