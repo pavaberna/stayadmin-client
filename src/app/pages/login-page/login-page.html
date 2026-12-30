@@ -1,0 +1,26 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>StayAdmin</mat-card-title>
+    <mat-card-subtitle>Jelentkezz be a folytatáshoz</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="loginForm">
+      <mat-form-field>
+        <mat-label>Felhasználónév</mat-label>
+        <input type="text" matInput formControlName="username" autocomplete="username" />
+        <mat-error>A felhasználónév kötelező.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Jelszó</mat-label>
+        <input
+          type="password"
+          matInput
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <mat-error>A jelszó kötelező.</mat-error>
+      </mat-form-field>
+      <button mat-flat-button>Bejelentkezés</button>
+    </form>
+  </mat-card-content>
+</mat-card>
