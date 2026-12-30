@@ -1,10 +1,15 @@
+<div class="message" role="alert">
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  }
+</div>
 <mat-card appearance="outlined">
   <mat-card-header>
     <mat-card-title>StayAdmin</mat-card-title>
     <mat-card-subtitle>Jelentkezz be a folytatáshoz</mat-card-subtitle>
   </mat-card-header>
   <mat-card-content>
-    <form [formGroup]="loginForm">
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
       <mat-form-field>
         <mat-label>Felhasználónév</mat-label>
         <input type="text" matInput formControlName="username" autocomplete="username" />
@@ -20,7 +25,7 @@
         />
         <mat-error>A jelszó kötelező.</mat-error>
       </mat-form-field>
-      <button mat-flat-button>Bejelentkezés</button>
+      <button mat-flat-button [disabled]="loading()">Bejelentkezés</button>
     </form>
   </mat-card-content>
 </mat-card>
