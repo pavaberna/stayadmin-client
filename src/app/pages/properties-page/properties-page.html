@@ -1,5 +1,21 @@
 <h1>Szálláshelyek</h1>
 
+<form class="filters" [formGroup]="filterForm">
+  <mat-form-field>
+    <mat-label>Keresés név alapján</mat-label>
+    <input type="search" matInput formControlName="name" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Kategória</mat-label>
+    <mat-select formControlName="category">
+      <mat-option value="">Összes</mat-option>
+      @for (category of categories; track category) {
+        <mat-option [value]="category">{{ categoryLabels[category] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</form>
+
 @if (loading()) {
   <p>Betöltés...</p>
 } @else if (errorMessage()) {
@@ -9,7 +25,7 @@
     @for (property of properties(); track property.id) {
       <app-property-card [property]="property"></app-property-card>
     } @empty {
-      <p>Nincs megjeleníthető szálláshely.</p>
+      <p>Nincs a keresésnek megfelelő szálláshely.</p>
     }
   </div>
 }

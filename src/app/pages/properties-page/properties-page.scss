@@ -1,5 +1,25 @@
+@use '@angular/material' as mat;
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0 20px;
+  @include mat.form-field-overrides(
+    (
+      container-height: 44px,
+      container-vertical-padding: 10px,
+    )
+  );
+}
+
 .properties-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
 }
