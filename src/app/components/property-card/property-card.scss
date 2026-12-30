@@ -1,0 +1,26 @@
+mat-card {
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--mat-sys-primary);
+  }
+}
+
+img {
+  height: 180px;
+  object-fit: cover;
+}
+
+h2 {
+  margin: 16px 0 8px;
+  font: var(--mat-sys-title-medium);
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0 0 4px;
+  color: var(--mat-sys-on-surface-variant);
+}

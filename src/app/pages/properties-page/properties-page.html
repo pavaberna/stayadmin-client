@@ -1,1 +1,15 @@
 <h1>Szálláshelyek</h1>
+
+@if (loading()) {
+  <p>Betöltés...</p>
+} @else if (errorMessage()) {
+  <p role="alert">{{ errorMessage() }}</p>
+} @else {
+  <div class="properties-list">
+    @for (property of properties(); track property.id) {
+      <app-property-card [property]="property"></app-property-card>
+    } @empty {
+      <p>Nincs megjeleníthető szálláshely.</p>
+    }
+  </div>
+}
