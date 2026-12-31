@@ -1,0 +1,58 @@
+@use '@angular/material' as mat;
+
+mat-card {
+  padding: 16px 8px;
+  @include mat.form-field-overrides(
+    (
+      container-height: 44px,
+      container-vertical-padding: 10px,
+    )
+  );
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+app-property-image {
+  height: 260px;
+  border-radius: 12px;
+}
+
+h2 {
+  margin: 16px 0;
+  font: var(--mat-sys-title-medium);
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 800px) {
+  .columns,
+  .prices {
+    grid-template-columns: 1fr;
+  }
+
+  app-property-image {
+    height: 200px;
+  }
+}

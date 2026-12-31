@@ -1,0 +1,5 @@
+@if (url() && url() !== failedUrl()) {
+  <img [src]="url()" [alt]="alt()" (error)="failedUrl.set(url())" />
+} @else {
+  <p>{{ url() ? 'A kép nem tölthető be' : 'Nincs kép' }}</p>
+}

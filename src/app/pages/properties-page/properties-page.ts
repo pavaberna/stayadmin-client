@@ -2,8 +2,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
+import { RouterLink } from '@angular/router';
 import { debounceTime, Subscription } from 'rxjs';
 import { PropertyCard } from '../../components/property-card/property-card';
 import { categoryLabels, EPropertyCategory } from '../../models/property-category.enum';
@@ -13,6 +15,7 @@ import { getErrorMessage } from '../../utils/error-message';
 
 @Component({
   imports: [
+    MatButton,
     MatFormField,
     MatInput,
     MatLabel,
@@ -20,6 +23,7 @@ import { getErrorMessage } from '../../utils/error-message';
     MatSelect,
     PropertyCard,
     ReactiveFormsModule,
+    RouterLink,
   ],
   selector: 'app-properties-page',
   styleUrl: './properties-page.scss',

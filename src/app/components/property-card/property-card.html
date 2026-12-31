@@ -1,5 +1,5 @@
 <mat-card appearance="outlined">
-  <img mat-card-image [src]="property().imageUrl" [alt]="property().name" />
+  <app-property-image [url]="property().imageUrl" [alt]="property().name"></app-property-image>
   <mat-card-content>
     <h2>{{ property().name }}</h2>
     <p>{{ property().location }}</p>

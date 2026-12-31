@@ -3,7 +3,7 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiUrl } from '../api-url';
 import { EPropertyCategory } from '../models/property-category.enum';
-import { PropertyListItem } from '../models/property.model';
+import { Property, PropertyListItem, SaveProperty } from '../models/property.model';
 
 @Service()
 export class PropertyService {
@@ -16,5 +16,9 @@ export class PropertyService {
     return this.httpClient.get<PropertyListItem[]>(`${apiUrl}/properties`, {
       params: { name, category },
     });
+  }
+
+  public createProperty(property: SaveProperty): Observable<Property> {
+    return this.httpClient.post<Property>(`${apiUrl}/properties`, property);
   }
 }

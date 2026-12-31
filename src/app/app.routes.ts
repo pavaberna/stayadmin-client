@@ -5,6 +5,7 @@ import { BookingsPage } from './pages/bookings-page/bookings-page';
 import { LoginPage } from './pages/login-page/login-page';
 import { OverviewPage } from './pages/overview-page/overview-page';
 import { PropertiesPage } from './pages/properties-page/properties-page';
+import { PropertyFormPage } from './pages/property-form-page/property-form-page';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,11 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'overview' },
       { path: 'overview', component: OverviewPage, title: 'Áttekintés - StayAdmin' },
       { path: 'properties', component: PropertiesPage, title: 'Szálláshelyek - StayAdmin' },
+      {
+        path: 'properties/new',
+        component: PropertyFormPage,
+        title: 'Új szálláshely - StayAdmin',
+      },
       { path: 'bookings', component: BookingsPage, title: 'Foglalások - StayAdmin' },
     ],
   },
