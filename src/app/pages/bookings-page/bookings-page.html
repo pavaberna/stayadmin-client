@@ -1,1 +1,50 @@
 <h1>Foglalások</h1>
+
+@if (loading()) {
+  <p>Betöltés...</p>
+} @else if (errorMessage()) {
+  <p role="alert">{{ errorMessage() }}</p>
+} @else {
+  <mat-form-field class="status-filter" subscriptSizing="dynamic">
+    <mat-label>Státusz</mat-label>
+    <mat-select [value]="selectedStatus()" (valueChange)="selectedStatus.set($event)">
+      <mat-option value="">Összes</mat-option>
+      @for (status of statuses; track status) {
+        <mat-option [value]="status">{{ statusLabels[status] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (filteredBookings().length > 0) {
+    <mat-card appearance="outlined">
+      <table>
+        <thead>
+          <tr>
+            <th>Vendég</th>
+            <th>Szálláshely</th>
+            <th>Érkezés</th>
+            <th>Távozás</th>
+            <th>Státusz</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (booking of filteredBookings(); track booking.id) {
+            <tr>
+              <td data-label="Vendég">{{ booking.guestName }}</td>
+              <td data-label="Szálláshely">{{ booking.propertyName }}</td>
+              <td class="date" data-label="Érkezés">{{ booking.start | date: 'yyyy. MM. dd.' }}</td>
+              <td class="date" data-label="Távozás">{{ booking.end | date: 'yyyy. MM. dd.' }}</td>
+              <td data-label="Státusz">
+                <span class="status" [class]="booking.status">
+                  {{ statusLabels[booking.status] }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </mat-card>
+  } @else {
+    <p>Nincs megjeleníthető foglalás.</p>
+  }
+}
