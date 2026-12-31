@@ -1,1 +1,66 @@
 <h1>Áttekintés</h1>
+
+@if (properties().length > 0) {
+  <mat-form-field class="property-select" subscriptSizing="dynamic">
+    <mat-label>Szálláshely</mat-label>
+    <mat-select [value]="selectedId()" (valueChange)="selectProperty($event)">
+      @for (property of properties(); track property.id) {
+        <mat-option [value]="property.id">{{ property.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+}
+
+@if (loading()) {
+  <p>Betöltés...</p>
+} @else if (errorMessage()) {
+  <p role="alert">{{ errorMessage() }}</p>
+} @else {
+  @if (overview(); as data) {
+    <div class="stats">
+      <app-stat-card label="Mai foglalások" [value]="data.today.booked"></app-stat-card>
+      <app-stat-card label="Mai érkezések" [value]="data.today.checkIns"></app-stat-card>
+      <app-stat-card label="Mai távozások" [value]="data.today.checkOuts"></app-stat-card>
+    </div>
+
+    <div class="lists">
+      <mat-card appearance="outlined">
+        <h2>Legutóbbi foglalások</h2>
+        @for (booking of data.recentBookings; track booking.id) {
+          <article>
+            <div class="details">
+              <strong>{{ booking.guestName }}</strong>
+              <span>{{ booking.propertyName }}</span>
+              <span>Érkezés: {{ booking.start | date: 'yyyy. MM. dd.' }}</span>
+              <span>Távozás: {{ booking.end | date: 'yyyy. MM. dd.' }}</span>
+              <span>Azonosító: {{ booking.id }}</span>
+            </div>
+          </article>
+        } @empty {
+          <p>Ehhez a szálláshelyhez még nincs foglalás.</p>
+        }
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <h2>Közelgő érkezések (2 napon belül)</h2>
+        @for (checkIn of data.upcomingCheckIns; track $index) {
+          <article>
+            <app-property-image
+              [url]="checkIn.imageUrl"
+              [alt]="checkIn.propertyName"
+            ></app-property-image>
+            <div class="details">
+              <strong>{{ checkIn.guestName }}</strong>
+              <span>{{ checkIn.propertyName }}</span>
+              <span>Érkezés: {{ checkIn.date | date: 'yyyy. MM. dd.' }}</span>
+            </div>
+          </article>
+        } @empty {
+          <p>A következő 2 napban nincs érkezés.</p>
+        }
+      </mat-card>
+    </div>
+  } @else {
+    <p>Még nincs szálláshely.</p>
+  }
+}

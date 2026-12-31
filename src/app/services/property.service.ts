@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiUrl } from '../api-url';
+import { Overview } from '../models/overview.model';
 import { EPropertyCategory } from '../models/property-category.enum';
 import { Property, PropertyListItem, SaveProperty } from '../models/property.model';
 
@@ -32,5 +33,9 @@ export class PropertyService {
 
   public deleteProperty(id: string): Observable<void> {
     return this.httpClient.delete<void>(`${apiUrl}/properties/${id}`);
+  }
+
+  public getOverview(id: string): Observable<Overview> {
+    return this.httpClient.get<Overview>(`${apiUrl}/properties/${id}/overview`);
   }
 }
