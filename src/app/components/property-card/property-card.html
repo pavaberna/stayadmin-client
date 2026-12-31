@@ -7,7 +7,7 @@
     <p>{{ property().location }}</p>
     <p>{{ categoryLabels[property().category] }}</p>
   </mat-card-content>
-  <mat-card-actions>
+  <mat-card-actions class="small-buttons">
     <a mat-flat-button [routerLink]="['/properties', property().id]">Szerkesztés</a>
     <button mat-flat-button type="button" (click)="remove.emit()">Törlés</button>
   </mat-card-actions>

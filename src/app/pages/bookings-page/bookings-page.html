@@ -5,6 +5,8 @@
 } @else if (errorMessage()) {
   <p role="alert">{{ errorMessage() }}</p>
 } @else {
+  <app-booking-summary [bookings]="bookings()"></app-booking-summary>
+
   <mat-form-field class="status-filter" subscriptSizing="dynamic">
     <mat-label>Státusz</mat-label>
     <mat-select [value]="selectedStatus()" (valueChange)="selectedStatus.set($event)">
@@ -25,6 +27,7 @@
             <th>Érkezés</th>
             <th>Távozás</th>
             <th>Státusz</th>
+            <th>Műveletek</th>
           </tr>
         </thead>
         <tbody>
@@ -38,6 +41,28 @@
                 <span class="status" [class]="booking.status">
                   {{ statusLabels[booking.status] }}
                 </span>
+              </td>
+              <td class="actions small-buttons">
+                @if (booking.status === EBookingStatus.Pending) {
+                  <button
+                    mat-flat-button
+                    class="confirm-button"
+                    type="button"
+                    (click)="confirmBooking(booking)"
+                  >
+                    Visszaigazolás
+                  </button>
+                }
+                @if (booking.status !== EBookingStatus.Cancelled) {
+                  <button
+                    mat-flat-button
+                    class="cancel-button"
+                    type="button"
+                    (click)="cancelBooking(booking)"
+                  >
+                    Lemondás
+                  </button>
+                }
               </td>
             </tr>
           }

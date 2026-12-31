@@ -52,3 +52,16 @@ h1 {
 .mdc-floating-label:not(.mdc-floating-label--float-above) {
   margin-top: -2px;
 }
+
+.small-buttons {
+  @include mat.button-overrides(
+    (
+      filled-container-height: 32px,
+      filled-container-shape: 8px,
+      filled-horizontal-padding: 14px,
+      filled-container-color: #f3dfe5,
+      filled-label-text-color: var(--mat-sys-primary),
+      filled-state-layer-color: var(--mat-sys-primary),
+    )
+  );
+}
