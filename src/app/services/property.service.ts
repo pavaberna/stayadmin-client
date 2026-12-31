@@ -29,4 +29,8 @@ export class PropertyService {
   public updateProperty(id: string, property: SaveProperty): Observable<Property> {
     return this.httpClient.put<Property>(`${apiUrl}/properties/${id}`, property);
   }
+
+  public deleteProperty(id: string): Observable<void> {
+    return this.httpClient.delete<void>(`${apiUrl}/properties/${id}`);
+  }
 }

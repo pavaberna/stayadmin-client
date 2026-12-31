@@ -22,6 +22,11 @@ html {
       outlined-container-shape: 12px,
     )
   );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 12px,
+    )
+  );
 }
 
 body {

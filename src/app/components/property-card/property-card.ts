@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardActions, MatCardContent } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
@@ -14,6 +14,7 @@ import { PropertyImage } from '../property-image/property-image';
 })
 export class PropertyCard {
   public readonly property = input.required<PropertyListItem>();
+  public readonly remove = output<void>();
 
   public readonly categoryLabels = categoryLabels;
 }

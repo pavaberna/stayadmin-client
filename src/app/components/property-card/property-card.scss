@@ -38,6 +38,7 @@ p {
 }
 
 mat-card-actions {
+  gap: 8px;
   margin-top: auto;
   padding: 12px 16px 16px;
   @include mat.button-overrides(
@@ -51,7 +52,8 @@ mat-card-actions {
     )
   );
 
-  a {
+  a,
+  button {
     z-index: 1;
   }
 }

@@ -26,7 +26,10 @@
 } @else {
   <div class="properties-list">
     @for (property of properties(); track property.id) {
-      <app-property-card [property]="property"></app-property-card>
+      <app-property-card
+        [property]="property"
+        (remove)="deleteProperty(property)"
+      ></app-property-card>
     } @empty {
       <p>Nincs a keresésnek megfelelő szálláshely.</p>
     }
