@@ -1,11 +1,13 @@
 import { Component, input } from '@angular/core';
-import { MatCard, MatCardContent } from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardActions, MatCardContent } from '@angular/material/card';
+import { RouterLink } from '@angular/router';
 import { categoryLabels } from '../../models/property-category.enum';
 import { PropertyListItem } from '../../models/property.model';
 import { PropertyImage } from '../property-image/property-image';
 
 @Component({
-  imports: [MatCard, MatCardContent, PropertyImage],
+  imports: [MatButton, MatCard, MatCardActions, MatCardContent, PropertyImage, RouterLink],
   selector: 'app-property-card',
   styleUrl: './property-card.scss',
   templateUrl: './property-card.html',

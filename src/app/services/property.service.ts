@@ -18,7 +18,15 @@ export class PropertyService {
     });
   }
 
+  public getProperty(id: string): Observable<Property> {
+    return this.httpClient.get<Property>(`${apiUrl}/properties/${id}`);
+  }
+
   public createProperty(property: SaveProperty): Observable<Property> {
     return this.httpClient.post<Property>(`${apiUrl}/properties`, property);
+  }
+
+  public updateProperty(id: string, property: SaveProperty): Observable<Property> {
+    return this.httpClient.put<Property>(`${apiUrl}/properties/${id}`, property);
   }
 }

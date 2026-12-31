@@ -27,6 +27,11 @@ export const routes: Routes = [
         component: PropertyFormPage,
         title: 'Új szálláshely - StayAdmin',
       },
+      {
+        path: 'properties/:id',
+        component: PropertyFormPage,
+        title: 'Szálláshely szerkesztése - StayAdmin',
+      },
       { path: 'bookings', component: BookingsPage, title: 'Foglalások - StayAdmin' },
     ],
   },
